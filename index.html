@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>FALCO CC STORE • Premium Gift Cards</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #0a0500;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      perspective: 1200px;
+    }
+
+    /* Rotating Aurora Background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, #ff0000, #ffaa00, #ff3300, #880000, #ff0000);
+      animation: rotateBg 20s linear infinite;
+      z-index: -3;
+      opacity: 0.15;
+      filter: blur(60px);
+    }
+
+    @keyframes rotateBg {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 20%, rgba(0,0,0,0.7), #000000);
+      z-index: -2;
+    }
+
+    /* Floating gold dust particles */
+    .dust {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: radial-gradient(circle, #ffcc66, #ffaa33);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+      filter: blur(1px);
+      animation: dustFloat 8s infinite ease-in-out;
+    }
+
+    @keyframes dustFloat {
+      0% { opacity: 0; transform: translateY(0) scale(0.5); }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.8; }
+      100% { opacity: 0; transform: translateY(-200px) scale(1.5); }
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      animation: fadeInPage 1s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeInPage {
+      0% { opacity: 0; transform: translateY(30px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .store-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .store-header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffcc66, #ff3300, #ffcc66);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      animation: shine 4s linear infinite;
+      text-shadow: 0 0 30px rgba(255, 51, 0, 0.5);
+    }
+
+    @keyframes shine {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .store-header .sub {
+      color: #ffdd99;
+      font-weight: 500;
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+      animation: floatText 3s infinite alternate;
+    }
+
+    @keyframes floatText {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-5px); }
+    }
+
+    .stats-badge {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(12px);
+      display: inline-block;
+      padding: 0.5rem 1.8rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffcc66;
+      border: 1px solid #ff3300;
+      margin-top: 0.8rem;
+      box-shadow: 0 0 20px rgba(255, 51, 0, 0.5);
+      animation: pulseGlow 2s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 5px #ff3300; border-color: #ff3300; }
+      100% { box-shadow: 0 0 25px #ffaa33; border-color: #ffaa33; }
+    }
+
+    .payment-methods {
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(12px);
+      border-radius: 60px;
+      padding: 0.8rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      border: 1px solid rgba(255, 204, 102, 0.5);
+      box-shadow: 0 0 15px rgba(255,204,102,0.2);
+      animation: borderGlow 3s infinite alternate;
+    }
+
+    @keyframes borderGlow {
+      0% { border-color: rgba(255, 51, 0, 0.3); box-shadow: 0 0 5px rgba(255,51,0,0.2); }
+      100% { border-color: rgba(255, 204, 102, 0.9); box-shadow: 0 0 25px rgba(255,204,102,0.5); }
+    }
+
+    .payment-icon-text {
+      background: rgba(0,0,0,0.6);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffcc66;
+      font-family: monospace;
+      border: 1px solid #ff3300;
+      transition: all 0.3s;
+    }
+
+    .payment-icon-text:hover {
+      transform: scale(1.05);
+      border-color: #ffcc66;
+      box-shadow: 0 0 10px #ffcc66;
+    }
+
+    .filter-section {
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(12px);
+      border-radius: 60px;
+      padding: 0.7rem 1.8rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border: 1px solid #ffcc66;
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #ffdd99;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .filter-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: radial-gradient(circle, #ff3300, transparent);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s, height 0.4s;
+      z-index: -1;
+    }
+
+    .filter-btn:hover::before {
+      width: 120px;
+      height: 120px;
+    }
+
+    .filter-btn.active {
+      background: #ff3300;
+      color: white;
+      box-shadow: 0 0 20px #ff3300;
+    }
+
+    .result-count {
+      background: rgba(0,0,0,0.5);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #ffdd99;
+      border: 1px solid #ff3300;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: rgba(20, 10, 5, 0.8);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      border: 1px solid rgba(255, 51, 0, 0.5);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-15px) scale(1.02) rotateX(2deg);
+      border-color: #ffcc66;
+      box-shadow: 0 30px 50px rgba(255, 51, 0, 0.4), 0 0 40px rgba(255, 204, 102, 0.3);
+    }
+
+    .card-top {
+      background: linear-gradient(135deg, #2a1505, #1a0a00);
+      padding: 1.8rem 1rem;
+      text-align: center;
+      font-size: 3.5rem;
+      border-bottom: 2px solid #ff3300;
+      transition: all 0.4s;
+    }
+
+    .product-card:hover .card-top {
+      background: linear-gradient(135deg, #3d2005, #2a1505);
+      border-bottom-color: #ffcc66;
+    }
+
+    .product-details {
+      padding: 1.3rem 1.3rem 1.6rem;
+    }
+
+    .product-brand {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ffaa33;
+      margin-bottom: 0.4rem;
+    }
+
+    .product-title {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #ffffff;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-code {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #ffaa77;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.8rem;
+      border-top: 1px dashed rgba(255, 51, 0, 0.6);
+      padding-top: 0.6rem;
+      word-break: break-all;
+    }
+
+    .balance-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 0.5rem 0;
+      background: rgba(0,0,0,0.5);
+      padding: 0.4rem 0.8rem;
+      border-radius: 30px;
+      border-left: 4px solid #ff3300;
+      transition: 0.3s;
+    }
+
+    .product-card:hover .balance-row {
+      border-left-color: #ffcc66;
+    }
+
+    .balance-label {
+      font-size: 0.75rem;
+      color: #ffdd99;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .balance-value {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #ffcc66;
+      text-shadow: 0 0 5px #ff3300;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.8rem;
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: #ffcc66;
+      text-shadow: 0 0 5px #ff3300;
+    }
+
+    .buy-btn {
+      background: linear-gradient(135deg, #ff3300, #ff2200);
+      border: none;
+      color: white;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(255, 51, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .buy-btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.3), transparent);
+      transform: rotate(25deg);
+      transition: all 0.6s;
+      opacity: 0;
+    }
+
+    .buy-btn:hover::after {
+      left: 100%;
+      opacity: 1;
+    }
+
+    .buy-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #ff5533, #ff3311);
+      box-shadow: 0 0 25px #ff3300;
+    }
+
+    .footer-note {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #ccaa77;
+      border-top: 1px solid #ff330055;
+      padding-top: 2rem;
+    }
+
+    /* Payment Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .modal-content {
+      background: #1a0a05;
+      border: 2px solid #ffcc66;
+      border-radius: 36px;
+      width: 90%;
+      max-width: 450px;
+      padding: 2rem;
+      text-align: center;
+      color: white;
+      animation: slideUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      box-shadow: 0 0 40px rgba(255, 51, 0, 0.6);
+    }
+
+    .input-group {
+      margin: 1rem 0;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 0.3rem;
+      color: #ffdd99;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 40px;
+      border: 1px solid #ff3300;
+      background: #2a1505;
+      color: white;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 0.7rem;
+      border-radius: 40px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .modal-btn.confirm {
+      background: #ff3300;
+      color: white;
+    }
+
+    .modal-btn.confirm:hover {
+      background: #ff5533;
+    }
+
+    .modal-btn.close {
+      background: #333;
+      color: white;
+    }
+
+    .upi-id {
+      background: #2a1505;
+      padding: 0.8rem;
+      border-radius: 60px;
+      font-family: monospace;
+      font-size: 1.2rem;
+      margin: 1rem 0;
+      border: 1px dashed #ffcc66;
+      color: #ffcc66;
+      animation: textGlow 1s infinite alternate;
+    }
+
+    @keyframes textGlow {
+      0% { text-shadow: 0 0 2px #ffcc66; }
+      100% { text-shadow: 0 0 10px #ffcc66; }
+    }
+
+    .qr-placeholder {
+      animation: qrPulse 1.5s infinite alternate;
+    }
+
+    @keyframes qrPulse {
+      0% { box-shadow: 0 0 5px #ff3300; transform: scale(1); }
+      100% { box-shadow: 0 0 25px #ffcc66; transform: scale(1.02); }
+    }
+
+    .payment-icons-row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .payment-icon {
+      background: #2a1505;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      color: #ffcc66;
+      border: 1px solid #ff3300;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    @media (max-width: 650px) {
+      body { padding: 1rem; }
+      .filter-section { flex-direction: column; align-items: stretch; }
+      .store-header h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="store-header">
+    <h1>✨ FALCO CC STORE</h1>
+    <div class="sub">Premium digital gift cards • Instant delivery • 24/7 support</div>
+    <div class="stats-badge">⚡ 20+ PREMIUM CARDS • INSTANT BALANCE ⚡</div>
+  </div>
+
+  <div class="payment-methods">
+    <span>✔️ Accepted Payments:</span>
+    <div class="payment-icons">
+      <span class="payment-icon-text">VISA</span>
+      <span class="payment-icon-text">MASTERCARD</span>
+      <span class="payment-icon-text">UPI</span>
+      <span class="payment-icon-text">UNIONPAY</span>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <div class="filter-buttons" id="filterGroup">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="small">Small Cards</button>
+      <button class="filter-btn" data-cat="big">Big Cards</button>
+      <button class="filter-btn" data-cat="premium">Premium Cards</button>
+    </div>
+    <div class="result-count" id="resultCount">Showing 22 items</div>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+  <div class="footer-note">
+    ✅ FALCO CC STORE – Legal digital gift cards. Each card has a redeemable balance. No stolen data, no credit card numbers.
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="modal">
+  <div class="modal-content">
+    <h3>💸 Complete Payment</h3>
+    <p><strong>AMOUNT TO PAY</strong></p>
+    <p style="font-size:2rem; color:#ffcc66;" id="modalAmount">₹0</p>
+    <div class="qr-placeholder">
+      <img id="qrCodeImage" src="qrcode.gif" alt="UPI QR Code" style="width:150px; height:150px; border-radius:20px;">
+    </div>
+    <div class="upi-id">rihanxseller7@fam</div>
+    <p style="font-size:0.7rem;">Scan with any UPI app (GPay, PhonePe, Paytm)</p>
+    <div class="payment-icons-row">
+      <span class="payment-icon">📱 PhonePe</span>
+      <span class="payment-icon">🔵 Google Pay</span>
+      <span class="payment-icon">🟣 Paytm</span>
+      <span class="payment-icon">🟢 FamPay</span>
+    </div>
+    <div class="input-group">
+      <label>📞 YOUR WHATSAPP / PHONE NUMBER</label>
+      <input type="tel" id="userPhone" placeholder="+91 9876543210">
+    </div>
+    <div class="input-group">
+      <label>📧 EMAIL TO RECEIVE CARD</label>
+      <input type="email" id="userEmail" placeholder="you@example.com">
+    </div>
+    <div class="input-group">
+      <label>💳 PAYMENT UTR / TRANSACTION ID</label>
+      <input type="text" id="utrInput" placeholder="e.g. HDFC123456789">
+    </div>
+    <div class="modal-buttons">
+      <button class="modal-btn confirm" id="confirmPayment">✅ I PAID – Submit Details</button>
+      <button class="modal-btn close" id="closePaymentModal">❌ Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Gold dust particles (ultra HD)
+  for (let i = 0; i < 60; i++) {
+    const dust = document.createElement('div');
+    dust.className = 'dust';
+    dust.style.left = Math.random() * 100 + '%';
+    dust.style.top = Math.random() * 100 + '%';
+    dust.style.animationDelay = Math.random() * 8 + 's';
+    dust.style.animationDuration = 6 + Math.random() * 6 + 's';
+    document.body.appendChild(dust);
+  }
+
+  // Product data
+  let products = [];
+  let idCounter = 1;
+  let orders = [];
+  let currentProduct = null;
+
+  const categories = ['small', 'big', 'premium'];
+  const defaultNames = {
+    small: ['CARD SMALL', 'CARD MINI', 'CARD POCKET', 'CARD LITE', 'CARD BASIC', 'CARD START', 'CARD ENTRY', 'CARD SIMPLE'],
+    big: ['CARD BIG', 'CARD PLUS', 'CARD MAX', 'CARD PRO', 'CARD ADVANCE', 'CARD POWER', 'CARD MEGA', 'CARD SUPREME'],
+    premium: ['CARD ULTRA', 'CARD PREMIUM', 'BOSS CARD', 'CARD ELITE', 'CARD LEGEND', 'CARD KING', 'CARD EMPEROR', 'CARD GOD']
+  };
+  const defaultPrices = {
+    small: [150, 150, 180, 180, 200, 200, 220, 220],
+    big: [400, 400, 450, 450, 500, 500, 550, 550],
+    premium: [600, 600, 700, 700, 800, 850, 900, 1000]
+  };
+  const defaultIcons = { small: '💳', big: '💎', premium: '👑' };
+
+  function generateProductCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+    return 'GIFT-' + 
+      Array(4).fill().map(()=>chars[Math.floor(Math.random()*chars.length)]).join('') + '-' +
+      Array(4).fill().map(()=>chars[Math.floor(Math.random()*chars.length)]).join('') + '-' +
+      Array(4).fill().map(()=>chars[Math.floor(Math.random()*chars.length)]).join('');
+  }
+
+  function initProducts() {
+    products = [];
+    idCounter = 1;
+    for (let cat of categories) {
+      const nameList = defaultNames[cat];
+      const priceList = defaultPrices[cat];
+      for (let i=0; i<nameList.length; i++) {
+        const price = priceList[i];
+        products.push({
+          id: idCounter++,
+          name: nameList[i],
+          code: generateProductCode(),
+          category: cat,
+          price: price,
+          balance: price * 10,
+          icon: defaultIcons[cat],
+          brand: cat==='small'?'SMALL GIFT':(cat==='big'?'BIG GIFT':'PREMIUM GIFT')
+        });
+      }
+    }
+    products.push({ id: idCounter++, name: "CARD SPECIAL", code: generateProductCode(), category: "premium", price: 999, balance: 9990, icon: "🔥", brand: "LIMITED" });
+  }
+  initProducts();
+
+  // DOM elements
+  const grid = document.getElementById('productsGrid');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const resultSpan = document.getElementById('resultCount');
+  const paymentModal = document.getElementById('paymentModal');
+  const confirmPayment = document.getElementById('confirmPayment');
+  const closePayment = document.getElementById('closePaymentModal');
+  const utrInput = document.getElementById('utrInput');
+  const userPhone = document.getElementById('userPhone');
+  const userEmail = document.getElementById('userEmail');
+  const modalAmount = document.getElementById('modalAmount');
+
+  function renderProducts(category) {
+    let filtered = category==='all' ? products : products.filter(p=>p.category===category);
+    resultSpan.innerText = `Showing ${filtered.length} premium items`;
+    if (filtered.length===0) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:#ccaa77;">✨ No products.</div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map(p=>`
+      <div class="product-card" data-id="${p.id}">
+        <div class="card-top">${p.icon}</div>
+        <div class="product-details">
+          <div class="product-brand">${p.brand}</div>
+          <div class="product-title">${escapeHtml(p.name)}</div>
+          <div class="product-code">${escapeHtml(p.code)}</div>
+          <div class="balance-row"><span class="balance-label">💰 BALANCE</span><span class="balance-value">₹${p.balance.toLocaleString()}</span></div>
+          <div class="price-row"><div class="price">₹${p.price}</div><button class="buy-btn" data-id="${p.id}" data-name="${escapeHtml(p.name)}" data-price="${p.price}" data-balance="${p.balance}">Buy Now</button></div>
+        </div>
+      </div>
+    `).join('');
+    document.querySelectorAll('.buy-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const id = parseInt(btn.dataset.id);
+        const name = btn.dataset.name;
+        const price = btn.dataset.price;
+        const balance = btn.dataset.balance;
+        currentProduct = { id, name, price, balance };
+        openPaymentModal();
+      });
+    });
+  }
+
+  function openPaymentModal() {
+    if (currentProduct) modalAmount.innerText = `₹${currentProduct.price}`;
+    paymentModal.style.display = 'flex';
+    utrInput.value = '';
+    if(userPhone) userPhone.value = '';
+    if(userEmail) userEmail.value = '';
+  }
+  function closePaymentModal() { paymentModal.style.display = 'none'; currentProduct = null; }
+
+  function submitUTR() {
+    const phone = userPhone ? userPhone.value.trim() : '';
+    const email = userEmail ? userEmail.value.trim() : '';
+    const utr = utrInput.value.trim();
+    if (!phone || !email || !utr) {
+      alert("❌ Please fill Phone Number, Email, and UTR Number.");
+      return;
+    }
+    if (currentProduct) {
+      alert(`✅ Payment submitted!\nProduct: ${currentProduct.name}\nAmount: ₹${currentProduct.price}\nBalance: ₹${currentProduct.balance}\nUTR: ${utr}\nPhone: ${phone}\nEmail: ${email}\n\nYour gift card code will be sent to your email/WhatsApp within 5 minutes.`);
+      closePaymentModal();
+    } else closePaymentModal();
+  }
+
+  function escapeHtml(str) { return str.replace(/[&<>]/g, m=> m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
+
+  // Filtering
+  filterBtns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const cat = btn.dataset.cat;
+      filterBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(cat);
+    });
+  });
+
+  confirmPayment.addEventListener('click', submitUTR);
+  closePayment.addEventListener('click', closePaymentModal);
+  window.addEventListener('click',(e)=>{ if(e.target===paymentModal) closePaymentModal(); });
+
+  renderProducts('all');
+</script>
+</body>
+                                                                      </html>
